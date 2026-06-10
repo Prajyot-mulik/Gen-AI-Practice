@@ -1,0 +1,14 @@
+from langchain_groq import ChatGroq 
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+api_key = os.getenv("GROK_API_KEY")
+
+model = ChatGroq(model="llama-3.1-8b-instant", groq_api_key=api_key)
+
+response = model.invoke("What is the capital of France?")
+
+print(response.content)
